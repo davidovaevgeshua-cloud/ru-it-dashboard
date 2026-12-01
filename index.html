@@ -87,7 +87,7 @@ table.t{border-collapse:collapse;font-size:12.5px;width:100%}
   <div class="g3"><div class="chart" id="cFin" style="height:360px"></div><div class="tbl" id="ftab"></div></div></div>
 
  <div class="panel"><div class="ph"><h2>История</h2><span class="sub" id="hSub"></span>
-  <div class="r"><label style="font-size:12.5px;margin-right:6px"><input type="checkbox" id="hMed" checked> медианы за всю историю</label><span id="hPer"></span></div></div>
+  <div class="r"><span id="hPer"></span></div></div>
   <div class="g2"><div><div class="sub" style="font-size:12px;color:var(--mut)">Цена, ребазировано к 100 на начало периода (пунктир — IMOEX)</div><div class="chart" id="cPx"></div></div>
   <div><div class="sub" style="font-size:12px;color:var(--mut)" id="hMultT"></div><div class="chart" id="cHm"></div></div></div></div>
 
@@ -333,8 +333,7 @@ function renderHist(){
    hovertemplate:'<b>'+c.name+'</b>: %{y:.1f} (%{customdata:,.2f} ₽)<extra></extra>'});
   const mx=[],my=[];ix.forEach(i=>{if(t.x[i]<'2024-01-01')return;const v=mult(k,mt,'NTM',t.y[i],new Date(t.x[i]));mx.push(t.x[i]);my.push(v!=null&&v>0&&v<=HCAP?v:null)});
   trm.push({x:mx,y:my,name:c.name,type:'scatter',mode:'lines',line:{color:c.color,width:2},hovertemplate:'<b>'+c.name+'</b>: %{y:.1f}x<extra></extra>'});
-  const hs=histStats(k,mt);if(document.getElementById('hMed').checked&&hs&&mx.length&&hs.med<=HCAP)
-   trm.push({x:[mx[0],mx[mx.length-1]],y:[hs.med,hs.med],mode:'lines',line:{color:c.color,width:1.2,dash:'dot'},hovertemplate:c.name+': медиана за историю %{y:.1f}x<extra></extra>',showlegend:false})});
+ });
  const im=P.index&&P.index.IMOEX;
  if(im){const ix=im.x.map((d,i)=>i).filter(i=>im.x[i]>=s0);if(ix.length){const b=im.y[ix[0]];trs.push({x:ix.map(i=>im.x[i]),y:ix.map(i=>im.y[i]/b*100),name:'IMOEX',type:'scatter',mode:'lines',line:{color:'#6b7280',width:1.5,dash:'dash'},hovertemplate:'<b>IMOEX</b>: %{y:.1f}<extra></extra>'})}}
  const lay={...L0,hovermode:'x unified',margin:{l:8,r:50,t:8,b:26},xaxis:{gridcolor:'#f1f3f5',showline:true,linecolor:'#dee2e6',tickformat:'%d.%m.%y',hoverformat:'%d.%m.%Y'}};
@@ -354,7 +353,7 @@ ${live&&S?'<br>Последний запуск: '+S.run_at+'.':''}`;
 
 function renderVal(){renderKpis();renderBar();renderSc();renderTable();renderVsHist();if(live)renderHist()}
 function renderAll(){renderVal();renderFin();renderHist()}
-document.getElementById('gWin').onchange=renderSc;document.getElementById('hMed').onchange=renderHist;
+document.getElementById('gWin').onchange=renderSc;
 renderAll();
 }catch(e){document.body.innerHTML='<div style="padding:40px;font:14px sans-serif;color:#c92a2a">Ошибка загрузки данных: '+e.message+'</div>';console.error(e)}
 })();
