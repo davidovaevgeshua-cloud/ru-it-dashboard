@@ -157,6 +157,16 @@ def main() -> int:
             warnings = [w for w in warnings if not w.startswith("Астра")]
         comps.append(item)
 
+    # ВК: отдельный экспорт утвержденной модели, независимый от общей Excel-базы.
+    vk_path = ROOT / "base" / "vk_forecast.json"
+    if vk_path.exists():
+        vk = json.loads(vk_path.read_text(encoding="utf-8"))
+        if vk["key"] in {c["key"] for c in comps}:
+            raise ValueError("Duplicate company in vk_forecast.json")
+        if any(set(vk["fin"][k]) != set(map(str, YEARS)) for k in ("rev", "ebitdac", "nic")):
+            raise ValueError("VK forecast years do not match dashboard")
+        comps.append(vk)
+
     out = {
         "asof_excel": asof_s,
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
