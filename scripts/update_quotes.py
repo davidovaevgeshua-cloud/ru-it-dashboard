@@ -51,16 +51,19 @@ if RU_CA.exists():
     SSL_CTX.load_verify_locations(cafile=str(RU_CA))
 
 
-def get(url: str, retries: int = 4) -> dict:
+def get(url: str, retries: int = 6) -> dict:
+    # ISS периодически «зависает» на десятки секунд: несколько попыток с растущей паузой
+    # (5, 10, 15, 20, 25 с) — суммарно до ~6 минут ожидания на один запрос.
     err = None
     for i in range(retries):
         try:
             req = Request(url, headers={"User-Agent": "ru-it-dashboard/1.0"})
-            with urlopen(req, timeout=30, context=SSL_CTX) as r:
+            with urlopen(req, timeout=45, context=SSL_CTX) as r:
                 return json.loads(r.read())
-        except (URLError, HTTPError, TimeoutError, json.JSONDecodeError) as e:
+        except (URLError, HTTPError, TimeoutError, OSError, json.JSONDecodeError) as e:
             err = e
-            time.sleep(2 * (i + 1))
+            if i < retries - 1:
+                time.sleep(5 * (i + 1))
     raise RuntimeError(f"ISS недоступен: {url} — {err}")
 
 
@@ -144,7 +147,11 @@ def main() -> int:
         start = HIST_START
         if t["x"]:
             start = (date.fromisoformat(t["x"][-1]) - timedelta(days=10)).isoformat()
-        rows = history(f"engines/stock/markets/shares/boards/TQBR/securities/{secid}", start)
+        try:
+            rows = history(f"engines/stock/markets/shares/boards/TQBR/securities/{secid}", start)
+        except Exception as e:  # история одной бумаги не должна ронять весь запуск
+            status["warn"].append(f"{key}/{secid}: история не загружена — {e}")
+            rows = []
         # убираем внутридневную точку «сегодня», если пришло официальное закрытие
         merge(t, rows)
 
