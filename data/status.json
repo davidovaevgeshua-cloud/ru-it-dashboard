@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-12 07:20 МСК",
+ "run_at": "2026-12-12 09:39 МСК",
  "ok": [
   "POSI/POSI: 1326.0 (1267 дн.)",
   "ASTR/ASTR: 175.9 (807 дн.)",
@@ -10,7 +10,5 @@
   "VKCO/VKCO: 219.2 (1270 дн.)",
   "IMOEX: 2219.72"
  ],
- "warn": [
-  "VKCO/VKCO: история не загружена — ISS недоступен: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/VKCO.json?iss.meta=off&from=2026-12-01&start=0&iss.only=history,history.cursor — <urlopen error timed out>"
- ]
+ "warn": []
 }
