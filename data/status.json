@@ -1,14 +1,16 @@
 {
- "run_at": "2026-12-16 22:25 МСК",
+ "run_at": "2026-12-17 00:51 МСК",
  "ok": [
-  "POSI/POSI: 1284.0 (1270 дн.)",
-  "ASTR/ASTR: 175.45 (810 дн.)",
-  "BAZA/BAZA: 155.62 (259 дн.)",
-  "DATA/DATA: 90.02 (564 дн.)",
+  "POSI/POSI: 1286.8 (1270 дн.)",
+  "ASTR/ASTR: 174.8 (810 дн.)",
+  "BAZA/BAZA: 155.44 (259 дн.)",
+  "DATA/DATA: 89.6 (564 дн.)",
   "DIAS/DIAS: 1215.5 (725 дн.)",
-  "SOFL/SOFL: 55.5 (824 дн.)",
-  "VKCO/VKCO: 236.1 (1273 дн.)",
-  "IMOEX: 2228.4"
+  "SOFL/SOFL: 55.66 (824 дн.)",
+  "VKCO/VKCO: 236.05 (1273 дн.)",
+  "IMOEX: 2227.82"
  ],
- "warn": []
+ "warn": [
+  "DATA/DATA: история не загружена — ISS недоступен: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/DATA.json?iss.meta=off&from=2026-12-06&start=0&iss.only=history,history.cursor — <urlopen error timed out>"
+ ]
 }
