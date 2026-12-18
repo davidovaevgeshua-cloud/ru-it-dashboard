@@ -1,15 +1,14 @@
 {
- "run_at": "2026-12-18 19:33 МСК",
+ "run_at": "2026-12-18 21:14 МСК",
  "ok": [
-  "POSI/POSI: 1225.0 (1272 дн.)",
-  "ASTR/ASTR: 167.9 (812 дн.)",
-  "BAZA/BAZA: 150.88 (261 дн.)",
-  "DATA/DATA: 86.58 (566 дн.)",
+  "POSI/POSI: 1226.6 (1272 дн.)",
+  "ASTR/ASTR: 168.1 (812 дн.)",
+  "BAZA/BAZA: 150.1 (261 дн.)",
+  "DATA/DATA: 87.08 (566 дн.)",
   "DIAS/DIAS: 1169.5 (727 дн.)",
-  "SOFL/SOFL: 56.42 (826 дн.)",
-  "VKCO/VKCO: 229.85 (1275 дн.)"
+  "SOFL/SOFL: 56.04 (826 дн.)",
+  "VKCO/VKCO: 230.05 (1275 дн.)",
+  "IMOEX: 2177.35"
  ],
- "warn": [
-  "IMOEX: ISS недоступен: https://iss.moex.com/iss/engines/stock/markets/index/boards/SNDX/securities/IMOEX.json?iss.meta=off&iss.only=marketdata — <urlopen error timed out>"
- ]
+ "warn": []
 }
