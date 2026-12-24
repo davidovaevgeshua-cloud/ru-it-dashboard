@@ -1,15 +1,16 @@
 {
- "run_at": "2026-12-24 19:26 МСК",
+ "run_at": "2026-12-24 20:49 МСК",
  "ok": [
-  "POSI/POSI: 1251.6 (1276 дн.)",
-  "ASTR/ASTR: 175.25 (816 дн.)",
+  "POSI/POSI: 1252.0 (1276 дн.)",
+  "ASTR/ASTR: 175.2 (816 дн.)",
   "BAZA/BAZA: 144.06 (265 дн.)",
-  "DATA/DATA: 83.7 (570 дн.)",
-  "DIAS/DIAS: 1189.5 (731 дн.)",
-  "SOFL/SOFL: 66.54 (830 дн.)",
-  "VKCO/VKCO: 227.65 (1279 дн.)"
+  "DATA/DATA: 83.68 (570 дн.)",
+  "DIAS/DIAS: 1191.0 (731 дн.)",
+  "SOFL/SOFL: 66.64 (830 дн.)",
+  "VKCO/VKCO: 226.55 (1279 дн.)"
  ],
  "warn": [
+  "VKCO/VKCO: история не загружена — ISS недоступен: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/VKCO.json?iss.meta=off&from=2026-12-14&start=0&iss.only=history,history.cursor — <urlopen error timed out>",
   "IMOEX: ISS недоступен: https://iss.moex.com/iss/history/engines/stock/markets/index/boards/SNDX/securities/IMOEX.json?iss.meta=off&from=2026-12-13&start=0&iss.only=history,history.cursor — <urlopen error timed out>"
  ]
 }
