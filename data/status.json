@@ -1,18 +1,14 @@
 {
- "run_at": "2026-12-30 19:57 МСК",
+ "run_at": "2026-12-30 21:33 МСК",
  "ok": [
-  "POSI/POSI: 1243.0 (1280 дн.)",
-  "ASTR/ASTR: 172.25 (820 дн.)",
-  "BAZA/BAZA: 145.4 (269 дн.)",
-  "DATA/DATA: 82.62 (574 дн.)",
-  "DIAS/DIAS: 1170.0 (735 дн.)",
-  "SOFL/SOFL: 64.32 (834 дн.)",
-  "VKCO/VKCO: 231.25 (1283 дн.)",
-  "IMOEX: 2182.95"
+  "POSI/POSI: 1238.2 (1280 дн.)",
+  "ASTR/ASTR: 171.5 (820 дн.)",
+  "BAZA/BAZA: 146.12 (269 дн.)",
+  "DATA/DATA: 82.64 (574 дн.)",
+  "DIAS/DIAS: 1169.0 (735 дн.)",
+  "SOFL/SOFL: 64.08 (834 дн.)",
+  "VKCO/VKCO: 233.85 (1283 дн.)",
+  "IMOEX: 2182.54"
  ],
- "warn": [
-  "BAZA/BAZA: история не загружена — ISS недоступен: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/BAZA.json?iss.meta=off&from=2026-12-20&start=0&iss.only=history,history.cursor — <urlopen error timed out>",
-  "DATA/DATA: история не загружена — ISS недоступен: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/DATA.json?iss.meta=off&from=2026-12-20&start=0&iss.only=history,history.cursor — <urlopen error timed out>",
-  "SOFL/SOFL: история не загружена — ISS недоступен: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/SOFL.json?iss.meta=off&from=2026-12-20&start=0&iss.only=history,history.cursor — <urlopen error timed out>"
- ]
+ "warn": []
 }
